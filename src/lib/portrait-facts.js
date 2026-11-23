@@ -1,4 +1,6 @@
-import {portraitFacts} from '../data/portrait-facts.js';
+import {getContent,loadContent} from './live-content.js';
+// Anecdotes come from the editable content; the deck is rebuilt if their number changes.
+const facts=()=>getContent().facts;
 import {getLang} from './i18n.js';
 
 // A shuffled deck avoids repeats until every fact has been shown, including
@@ -17,7 +19,8 @@ export function createFactPicker(size,random=Math.random){
 
 export function createPortraitFacts(host,{reduced=false}={}){
  const visual=host.querySelector('[data-avatar-fact]'),announcement=host.querySelector('[data-avatar-announcement]');
- const pick=createFactPicker(portraitFacts.length);
+ let pick=createFactPicker(facts().length),deckSize=facts().length;
+ loadContent();
  let current=-1,timer=0,letters=[],count=0,disposed=false;
  function cancel(){clearTimeout(timer);timer=0;}
  function step(){
@@ -28,7 +31,7 @@ export function createPortraitFacts(host,{reduced=false}={}){
  }
  function write(){
   cancel();host.dataset.hasFact='true';announcement.textContent='';
-  letters=Array.from(portraitFacts[current][getLang()==='en'?1:0]);count=0;
+  const fact=facts()[current]??facts()[0];letters=Array.from((getLang()==='en'?fact.en:fact.fr)||fact.fr);count=0;
   visual.textContent='';
   if(reduced){visual.textContent=announcement.textContent=letters.join('');count=letters.length;}
   else step();
@@ -38,7 +41,7 @@ export function createPortraitFacts(host,{reduced=false}={}){
  document.addEventListener('visibilitychange',visibility);
  document.addEventListener('portfolio:lang',language);
  return {
-  show(){if(disposed)return;current=pick();write();},
+  show(){if(disposed||!facts().length)return;if(facts().length!==deckSize){deckSize=facts().length;pick=createFactPicker(deckSize);}current=pick();write();},
   dispose(){disposed=true;cancel();document.removeEventListener('visibilitychange',visibility);document.removeEventListener('portfolio:lang',language);}
  };
 }

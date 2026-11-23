@@ -1,12 +1,11 @@
+---
+import content from '../../data/content.json';
+---
 <section class="presentation" id="presentation" aria-label="À propos de Clément Bertrand">
   <div class="presentation-stars" aria-hidden="true"></div>
   <div class="presentation-content">
-    <div class="presentation-copy">
-      <p>Je m’appelle Clément Bertrand et je suis étudiant en deuxième année de BUT Métiers du Multimédia et de l’Internet (MMI) à l’IUT Nord Franche-Comté.</p>
-      <p>Passionné par le cinéma, la musique, je vois ces deux formes d’expressions comme des moyens de transmettre des émotions, de révéler la beauté et la complexité de notre monde, mais aussi de donner vie à des univers qui n’existent que dans notre imagination.</p>
-      <p>Entre audiovisuel, 3D et design, j’explore différentes formes de création avec une même ambition : repousser les limites de ma créativité, bousculer les codes et proposer des expériences qui sortent de l’ordinaire.</p>
-      <p>Mes influences vont de David Lynch à John Williams, en passant par PNL et Kanye West. Des univers très différents, qui m’inspirent par leur mise en scène, leurs compositions et leur manière de faire dialoguer les images et les sons.<br />Ils m’encouragent à expérimenter et à développer une identité personnelle.</p>
-      <p>Je me définirais comme quelqu’un de spirituel, créatif et ambitieux.</p>
+    <div class="presentation-copy" data-content-presentation data-no-translate>
+      {content.presentation.map(item=><p>{item.fr.split('\n').map((line,i)=>i?<Fragment><br />{line}</Fragment>:line)}</p>)}
     </div>
     <div class="portrait" data-about-avatar>
       <div class="portrait-canvas" data-avatar-canvas role="group" aria-label="Portrait interactif de Clément Bertrand"></div>

@@ -3,7 +3,10 @@ import {t as translate} from '../i18n.js';
 import {addAmbientVeil} from '../ambient-veil.js';
 import {neonTitle} from '../neon-title.js';
 import {createContactJourney,contactIndex,CONTACT_END,CONTACT_CLEAR,CONTACT_FORM_START} from './contact-journey.js';
-import contactDetails from '../../data/contact.json' with {type:'json'};
+import {getContent,loadContent} from '../live-content.js';
+// Contact details may be edited in the back office: always read the current copy.
+const contactDetails=new Proxy([],{get:(_,key)=>Reflect.get(getContent().contact,key)});
+loadContent();
 import {SPACE_BACKGROUND,TITLE_EMISSION} from './look.js';
 import { createSaturnRings } from './rings.js';
 import * as THREE from 'three';

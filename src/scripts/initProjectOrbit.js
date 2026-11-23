@@ -1,5 +1,6 @@
 /** Astro adapter: native section scrolling, no drag/hover, explicit disposal. */
 import { cappedPixelRatio, onQualityChange } from '../lib/render-quality.js';
+import { getContent, loadContent, pick } from '../lib/live-content.js';
 export function initProjectOrbit(root, embedded=null) {
   let embeddedUpdate=()=>{},embeddedVisible=false;
   let disposed=false,frame=0,cleanup=()=>{};
@@ -76,84 +77,8 @@ export function initProjectOrbit(root, embedded=null) {
       },
     ];
 
-    const projectDetails = [
-      {
-        index: '01 / SULL',
-        description: 'Une plateforme de VOD pensée pour les cinéphiles, mêlant découverte de films, communauté et expériences immersives autour du cinéma.',
-        skills: [
-          'Développement web',
-          'UX/UI',
-          '3D',
-          'Direction artistique'
-        ],
-        color: '#B1263D'
-      },
-      {
-        index: '02 / SPARKY',
-        description: 'Un robot 3D animé, associé à une intelligence artificielle développée pour interagir avec son environnement et enrichir l’expérience utilisateur.',
-        skills: [
-          'Modélisation 3D',
-          'Animation',
-          'Développement IA',
-          'Blender'
-        ],
-        color: '#167BD1'
-      },
-      {
-        index: '03 / ÉBÈNE',
-        description: 'Une marque de lunettes artisanales en bois, alliant design, personnalisation et savoir-faire traditionnel.',
-        skills: [
-          'Design produit',
-          'Modélisation 3D',
-          'UX/UI',
-          'Identité visuelle'
-        ],
-        color: '#B88A52'
-      },
-      {
-        index: '04 / DERRIÈRE LE PROMPT',
-        description: 'Une expérience de datavisualisation interactive qui explore l’impact environnemental des intelligences artificielles, en comparant leur consommation d’énergie, d’eau et leurs émissions de CO₂.',
-        skills: [
-          'Développement web',
-          'Datavisualisation',
-          'Analyse de données',
-          'UX/UI'
-        ],
-        color: '#824DFF'
-      },
-      {
-        index: '05 / REFLECTIONS',
-        description: 'Une série de deux affiches inspirées de l’univers Star Wars, mettant en scène Dark Vador et Yoda. Un travail de composition et d’atmosphère cinématographique, mêlant modélisation 3D, éclairage et effets visuels.',
-        skills: [
-          'Modélisation 3D',
-          'Lighting',
-          'Composition visuelle',
-          'Direction artistique'
-        ],
-        color: '#3458A4'
-      },
-      {
-        index: '06 / NOKTURNE STUDIO',
-        description: 'Ce projet n’est pas encore disponible.',
-        skills: [
-          'Gestion de projet',
-          'Réalisation audiovisuelle',
-          'Composition musicale',
-          'Écriture & scénarisation'
-        ],
-        color: '#563B91'
-      },
-      {
-        index: '07 / VOID',
-        description: 'Ce projet n’est pas encore disponible.',
-        skills: [
-          'Modélisation 3D',
-          'Character Design',
-          'Animation 3D',
-          'Blender'
-        ],
-        color: '#3C9D83'
-      },    ];
+    // Description and skills of each card: editable content, in the active language.
+    const projectDetails = () => getContent().projects.map(project => ({index: `${project.number} / ${project.title}`, description: pick(project.description), skills: pick(project.skills) || [], color: project.color}));
 
     const infoPanel = root.querySelector('[data-orbit-info]');
     const infoIndex = root.querySelector('[data-orbit-info-index]');
@@ -161,6 +86,9 @@ export function initProjectOrbit(root, embedded=null) {
     const infoSkills = root.querySelector('[data-orbit-info-skills]');
 
     let activeProject = -1;
+    // Content edited in the back office, or a language switch: redraw the open card's details.
+    const refreshInfo = () => { const shown = activeProject; activeProject = -1; if (shown >= 0) showProjectInfo(shown); };
+    document.addEventListener('portfolio:content', refreshInfo); document.addEventListener('portfolio:lang', refreshInfo); loadContent();
 
     function showProjectInfo(index) {
       if (index === activeProject) return;
@@ -168,7 +96,7 @@ export function initProjectOrbit(root, embedded=null) {
       
       activeProject = index;
 
-      const project = projectDetails[index];
+      const project = projectDetails()[index];
 
       infoPanel.classList.remove('is-visible');
 
@@ -193,7 +121,7 @@ export function initProjectOrbit(root, embedded=null) {
 
     const players=[],cards=[],fallbacks=[],gestureEvents=['pointerdown','touchend','keydown'];let gestureArmed=false,stopQuality=()=>{},renderer,environment,resizeObserver,angle=-.48,last=performance.now(),videoBudgetTime=0;
     cleanup=()=>{
-      cancelAnimationFrame(frame);resizeObserver?.disconnect();stopQuality();
+      cancelAnimationFrame(frame);resizeObserver?.disconnect();stopQuality();document.removeEventListener('portfolio:content',refreshInfo);document.removeEventListener('portfolio:lang',refreshInfo);
       stopGestureWait();
       players.forEach(p=>{p.video.pause();p.hls?.destroy();p.video.removeAttribute('src');p.video.load();p.video.remove();});
       cards.forEach(c=>c.dispose());fallbacks.forEach(f=>f.dispose());if(!embedded){renderer?.dispose();renderer?.forceContextLoss?.();}environment?.dispose();cards.forEach(c=>c.parent?.remove(c));

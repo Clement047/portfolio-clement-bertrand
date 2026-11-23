@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "contact": [
+    {
+      "id": "email",
+      "name": "E-mail",
+      "label": "clementbertrand047@gmail.com",
+      "href": "mailto:clementbertrand047@gmail.com"
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "label": "clement.brtrd_",
+      "href": "https://www.instagram.com/clement.brtrd_/"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "label": "linkedin.com/in/cbpro",
+      "href": "https://www.linkedin.com/in/cbpro/"
+    }
+  ],
+  "presentation": [
+    {
+      "fr": "Je m’appelle Clément Bertrand et je suis étudiant en deuxième année de BUT Métiers du Multimédia et de l’Internet (MMI) à l’IUT Nord Franche-Comté.",
+      "en": "My name is Clément Bertrand and I am a second-year student in the BUT Multimedia and Internet Professions (MMI) programme at IUT Nord Franche-Comté."
+    },
+    {
+      "fr": "Passionné par le cinéma, la musique, je vois ces deux formes d’expressions comme des moyens de transmettre des émotions, de révéler la beauté et la complexité de notre monde, mais aussi de donner vie à des univers qui n’existent que dans notre imagination.",
+      "en": "Passionate about cinema and music, I see both as ways to convey emotions, to reveal the beauty and complexity of our world, and to bring to life worlds that only exist in our imagination."
+    },
+    {
+      "fr": "Entre audiovisuel, 3D et design, j’explore différentes formes de création avec une même ambition : repousser les limites de ma créativité, bousculer les codes et proposer des expériences qui sortent de l’ordinaire.",
+      "en": "Between film, 3D and design, I explore different forms of creation with one ambition: to push the limits of my creativity, break the rules and offer experiences out of the ordinary."
+    },
+    {
+      "fr": "Mes influences vont de David Lynch à John Williams, en passant par PNL et Kanye West. Des univers très différents, qui m’inspirent par leur mise en scène, leurs compositions et leur manière de faire dialoguer les images et les sons.\nIls m’encouragent à expérimenter et à développer une identité personnelle.",
+      "en": "My influences range from David Lynch to John Williams, by way of PNL and Kanye West. Very different worlds that inspire me through their staging, their compositions and the way they make images and sound speak to each other.\nThey push me to experiment and to develop a personal identity."
+    },
+    {
+      "fr": "Je me définirais comme quelqu’un de spirituel, créatif et ambitieux.",
+      "en": "I would describe myself as spiritual, creative and ambitious."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "sull",
+      "title": "SULL",
+      "number": "01",
+      "color": "#B1263D",
+      "description": {
+        "fr": "Une plateforme de VOD pensée pour les cinéphiles, mêlant découverte de films, communauté et expériences immersives autour du cinéma.",
+        "en": "A video-on-demand platform designed for film lovers, combining film discovery, community and immersive cinema experiences."
+      },
+      "skills": {
+        "fr": [
+          "Développement web",
+          "UX/UI",
+          "3D",
+          "Direction artistique"
+        ],
+        "en": [
+          "Web development",
+          "UX/UI",
+          "3D",
+          "Art direction"
+        ]
+      }
+    },
+    {
+      "slug": "sparky",
+      "title": "SPARKY",
+      "number": "02",
+      "color": "#167BD1",
+      "description": {
+        "fr": "Un robot 3D animé, associé à une intelligence artificielle développée pour interagir avec son environnement et enrichir l’expérience utilisateur.",
+        "en": "An animated 3D robot paired with an artificial intelligence built to interact with its surroundings and enrich the user experience."
+      },
+      "skills": {
+        "fr": [
+          "Modélisation 3D",
+          "Animation",
+          "Développement IA",
+          "Blender"
+        ],
+        "en": [
+          "3D modelling",
+          "Animation",
+          "AI development",
+          "Blender"
+        ]
+      }
+    },
+    {
+      "slug": "ebene",
+      "title": "ÉBÈNE",
+      "number": "03",
+      "color": "#B88A52",
+      "description": {
+        "fr": "Une marque de lunettes artisanales en bois, alliant design, personnalisation et savoir-faire traditionnel.",
+        "en": "A brand of handcrafted wooden glasses, combining design, customisation and traditional craftsmanship."
+      },
+      "skills": {
+        "fr": [
+          "Design produit",
+          "Modélisation 3D",
+          "UX/UI",
+          "Identité visuelle"
+        ],
+        "en": [
+          "Product design",
+          "3D modelling",
+          "UX/UI",
+          "Visual identity"
+        ]
+      }
+    },
+    {
+      "slug": "derriere-le-prompt",
+      "title": "DERRIÈRE LE PROMPT",
+      "number": "04",
+      "color": "#824DFF",
+      "description": {
+        "fr": "Une expérience de datavisualisation interactive qui explore l’impact environnemental des intelligences artificielles, en comparant leur consommation d’énergie, d’eau et leurs émissions de CO₂.",
+        "en": "An interactive data visualisation experience exploring the environmental impact of artificial intelligence by comparing its energy and water use and its CO₂ emissions."
+      },
+      "skills": {
+        "fr": [
+          "Développement web",
+          "Datavisualisation",
+          "Analyse de données",
+          "UX/UI"
+        ],
+        "en": [
+          "Web development",
+          "Data visualisation",
+          "Data analysis",
+          "UX/UI"
+        ]
+      }
+    },
+    {
+      "slug": "reflections",
+      "title": "REFLECTIONS",
+      "number": "05",
+      "color": "#3458A4",
+      "description": {
+        "fr": "Une série de deux affiches inspirées de l’univers Star Wars, mettant en scène Dark Vador et Yoda. Un travail de composition et d’atmosphère cinématographique, mêlant modélisation 3D, éclairage et effets visuels.",
+        "en": "A series of two posters inspired by the Star Wars universe, featuring Darth Vader and Yoda. A study in composition and cinematic atmosphere, combining 3D modelling, lighting and visual effects."
+      },
+      "skills": {
+        "fr": [
+          "Modélisation 3D",
+          "Lighting",
+          "Composition visuelle",
+          "Direction artistique"
+        ],
+        "en": [
+          "3D modelling",
+          "Lighting",
+          "Visual composition",
+          "Art direction"
+        ]
+      }
+    },
+    {
+      "slug": "nokturne-studio",
+      "title": "NOKTURNE STUDIO",
+      "number": "06",
+      "color": "#563B91",
+      "description": {
+        "fr": "Ce projet n’est pas encore disponible.",
+        "en": "This project is not available yet."
+      },
+      "skills": {
+        "fr": [
+          "Gestion de projet",
+          "Réalisation audiovisuelle",
+          "Composition musicale",
+          "Écriture & scénarisation"
+        ],
+        "en": [
+          "Project management",
+          "Film directing",
+          "Music composition",
+          "Writing & screenwriting"
+        ]
+      }
+    },
+    {
+      "slug": "void",
+      "title": "VOID",
+      "number": "07",
+      "color": "#3C9D83",
+      "description": {
+        "fr": "Ce projet n’est pas encore disponible.",
+        "en": "This project is not available yet."
+      },
+      "skills": {
+        "fr": [
+          "Modélisation 3D",
+          "Character Design",
+          "Animation 3D",
+          "Blender"
+        ],
+        "en": [
+          "3D modelling",
+          "Character Design",
+          "3D animation",
+          "Blender"
+        ]
+      }
+    }
+  ],
+  "facts": [
+    {
+      "fr": "Pour moi, Twin Peaks: Fire Walk with Me représente l’apogée de ce que permet le cinéma.",
+      "en": "To me, Twin Peaks: Fire Walk with Me represents cinema at its fullest."
+    },
+    {
+      "fr": "Dans Apocalypse Now, j’aime sentir le monde basculer, jusqu’à l’apparition de Marlon Brando.",
+      "en": "In Apocalypse Now, I love feeling the world shift, all the way to Marlon Brando’s appearance."
+    },
+    {
+      "fr": "Across the Spider-Verse m’a profondément touché : je retrouve mes propres joies et peines dans son personnage.",
+      "en": "Across the Spider-Verse moved me deeply: I recognise my own joys and struggles in its character."
+    },
+    {
+      "fr": "Certains textes de Laylow et de PNL me donnent l’impression que j’aurais pu les écrire.",
+      "en": "Some lyrics by Laylow and PNL feel like words I could have written myself."
+    },
+    {
+      "fr": "Mes créations commencent souvent par une émotion.",
+      "en": "My creations often begin with an emotion."
+    },
+    {
+      "fr": "Un souvenir peut suffire à me donner une idée.",
+      "en": "A memory can be enough to spark an idea."
+    },
+    {
+      "fr": "Ce que je préfère dans un projet, c’est la réflexion et la création artistique.",
+      "en": "My favourite part of a project is developing ideas and creating art."
+    },
+    {
+      "fr": "Je crée presque toujours avec les musiques de John Williams dans mon casque.",
+      "en": "I almost always create with John Williams’ music in my headphones."
+    },
+    {
+      "fr": "Je préfère créer la nuit.",
+      "en": "I prefer creating at night."
+    },
+    {
+      "fr": "Je note mes idées dans mon téléphone. Il y en a une nouvelle toutes les deux secondes.",
+      "en": "I write ideas down on my phone. A new one arrives every two seconds."
+    },
+    {
+      "fr": "Mes proches disent que je suis dans la lune. J’y travaille peut-être sur mon prochain projet.",
+      "en": "People close to me say my head is in the clouds. Maybe I’m working on my next project up there."
+    },
+    {
+      "fr": "Je suis perfectionniste : pour moi, tout se joue dans les détails.",
+      "en": "I’m a perfectionist: to me, it all comes down to the details."
+    },
+    {
+      "fr": "Je retouche juste un dernier détail. Enfin, c’est ce que je me dis.",
+      "en": "I’m just tweaking one last detail. At least, that’s what I tell myself."
+    },
+    {
+      "fr": "Je compose avec mon synthé et des outils de MAO.",
+      "en": "I compose with my synth and music production software."
+    },
+    {
+      "fr": "J’ai fait de la batterie quand j’étais plus jeune.",
+      "en": "I played drums when I was younger."
+    },
+    {
+      "fr": "J’apprends le piano en autodidacte.",
+      "en": "I’m teaching myself to play the piano."
+    },
+    {
+      "fr": "Mon rêve : écrire, réaliser et composer la musique de mon propre long métrage.",
+      "en": "My dream: to write, direct and score my own feature film."
+    },
+    {
+      "fr": "J’aurais rêvé de collaborer avec David Lynch.",
+      "en": "I would have loved to collaborate with David Lynch."
+    },
+    {
+      "fr": "J’aimerais un jour collaborer avec Hans Zimmer.",
+      "en": "I’d love to collaborate with Hans Zimmer one day."
+    },
+    {
+      "fr": "Quand je ne crée pas, j’aime jouer au foot ou en regarder.",
+      "en": "When I’m not creating, I enjoy playing or watching football."
+    },
+    {
+      "fr": "Mon club, c’est le FC Sochaux-Montbéliard.",
+      "en": "My club is FC Sochaux-Montbéliard."
+    },
+    {
+      "fr": "Quand je crée, je cherche à faire ressentir une émotion précise.",
+      "en": "When I create, I want people to feel a specific emotion."
+    }
+  ]
+}
