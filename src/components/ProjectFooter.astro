@@ -1,7 +1,7 @@
 ---
 import { projects } from '../data/projects.js';
 const { title = '', immersive = false } = Astro.props;
-const compact = ['/portfolio-2d/', '/contact/', '/mentions-legales/'].includes(Astro.url.pathname);
+const compact = ['/', '/contact/', '/mentions-legales/'].includes(Astro.url.pathname);
 const available = projects.filter(project => !['void', 'nokturne-studio'].includes(project.slug));
 const index = available.findIndex(project => project.title.toLocaleLowerCase('fr') === title.toLocaleLowerCase('fr'));
 const next = index >= 0 ? available[(index + 1) % available.length] : null;
@@ -11,13 +11,13 @@ const next = index >= 0 ? available[(index + 1) % available.length] : null;
     {next ? <a class="project-footer-next" href={`/projets/${next.slug}/`}>
       <span class="footer-caption">Projet suivant</span>
       <span class="footer-project-title">{next.title} <span aria-hidden="true">↗</span></span>
-    </a> : !compact && <a class="project-footer-next" href="/portfolio-2d/#contact"><span class="footer-caption">Un projet, une rencontre</span><span class="footer-project-title">Créons quelque chose ensemble ↗</span></a>}
-    {next ? <a class="footer-contact" href="/portfolio-2d/#contact">Parlons de ton projet <span aria-hidden="true">↗</span></a> : <nav class="footer-navigation" aria-label="Navigation du pied de page"><a href="/portfolio-2d/#project-orbit">Projets</a><a href="/portfolio-2d/#presentation">À propos</a><a href="/portfolio-2d/#contact">Contact</a><a href="/musiques/">Studio</a></nav>}
+    </a> : !compact && <a class="project-footer-next" href="/#contact"><span class="footer-caption">Un projet, une rencontre</span><span class="footer-project-title">Créons quelque chose ensemble ↗</span></a>}
+    {next ? <a class="footer-contact" href="/#contact">Parlons de ton projet <span aria-hidden="true">↗</span></a> : <nav class="footer-navigation" aria-label="Navigation du pied de page"><a href="/#project-orbit">Projets</a><a href="/portfolio-2d/#presentation">À propos</a><a href="/#contact">Contact</a><a href="/musiques/">Studio</a></nav>}
   </div>
   <div class="project-footer-bottom">
     <span>© {new Date().getFullYear()} Clément Bertrand</span>
     <a class="footer-legal" href="/mentions-legales/">Mentions légales & confidentialité</a>
-    <a class="footer-all-projects" href="/portfolio-2d/#project-orbit">Tous les projets ↗</a>
+    <a class="footer-all-projects" href="/#project-orbit">Tous les projets ↗</a>
     <a class="footer-saturn" href="/saturne/" data-astro-reload>← Revenir à Saturne</a>
   </div>
 </footer>

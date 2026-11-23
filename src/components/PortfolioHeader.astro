@@ -1,9 +1,9 @@
 ---
-const links=[['Projets','/portfolio-2d/#project-orbit'],['À propos','/portfolio-2d/#presentation'],['Contact','/portfolio-2d/#contact'],['Studio','/musiques/']];
+const links=[['Projets','/#project-orbit'],['À propos','/#presentation'],['Contact','/#contact'],['Studio','/musiques/']];
 const letters=(label:string)=>Array.from(label).map((letter,index)=>({letter:letter===' '?' ':letter,index}));
 ---
 <header class="portfolio-header" data-portfolio-header>
- <a class="portfolio-brand" href="/portfolio-2d/" aria-label="Clément Bertrand — Retour à l’accueil"><img src="/svg/clement-bertrand.svg" alt="Clément Bertrand" width="1895" height="684" /></a>
+ <a class="portfolio-brand" href="/" aria-label="Clément Bertrand — Retour à l’accueil"><img src="/svg/clement-bertrand.svg" alt="Clément Bertrand" width="1895" height="684" /></a>
  <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
  <nav id="portfolio-menu" aria-label="Navigation principale">{links.map(([label,href])=><a href={href} aria-label={label} data-label={label}>{Array.from(label).map((letter,index)=><span class="header-letter" style={`--i:${index}`} aria-hidden="true"><span>{letter===' '?'\u00a0':letter}</span><em>{letter===' '?'\u00a0':letter}</em></span>)}</a>)}<a href="#" role="button" class="lang-toggle" data-lang-toggle data-no-translate lang="en" aria-label="EN — switch the site to English">{letters('EN').map(({letter,index})=><span class="header-letter" style={`--i:${index}`} aria-hidden="true"><span>{letter}</span><em>{letter}</em></span>)}</a></nav>
  <a class="saturn-return" href="/saturne/" data-astro-reload>← Revenir à Saturne</a>
@@ -25,12 +25,12 @@ document.addEventListener('portfolio:lang',relabelHeader);
 function mountHeader(){
  const header=document.querySelector<HTMLElement>('[data-portfolio-header]');if(!header||header.dataset.ready)return;header.dataset.ready='true';
  const project=location.pathname.startsWith('/projets/'),space=project&&new URLSearchParams(location.search).get('from')==='space';
- const city=location.pathname==='/',world=city||location.pathname.startsWith('/saturne');header.dataset.mode=space?'space':world?'world':'2d';header.dataset.project=String(project);header.hidden=location.pathname.startsWith('/test-espace');
+ const city=location.pathname.startsWith('/experience'),world=city||location.pathname.startsWith('/saturne');header.dataset.mode=space?'space':world?'world':'2d';header.dataset.project=String(project);header.hidden=location.pathname.startsWith('/test-espace');
  let cityObserver:MutationObserver|undefined;
  // 3D: hidden while loading; on the title screen only the FR/EN switch shows.
  if(city){const scene=document.querySelector('#city-experience');const refresh=()=>{header.hidden=!!document.querySelector('#city-loading');header.dataset.title=String(!document.querySelector<HTMLElement>('#city-entry')?.hidden);};if(scene){cityObserver=new MutationObserver(refresh);cityObserver.observe(scene,{attributes:true,attributeFilter:['hidden'],childList:true,subtree:true});refresh();}}
- if(world){const home=header.querySelector<HTMLAnchorElement>('.portfolio-brand');if(home){home.href=city?'/':'/saturne/';home.setAttribute('data-astro-reload','');}}
- const update=()=>header.dataset.home=String(location.pathname==='/portfolio-2d/'&&scrollY<innerHeight*.8);update();window.addEventListener('scroll',update,{passive:true});
+ if(world){const home=header.querySelector<HTMLAnchorElement>('.portfolio-brand');if(home){home.href=city?'/experience/':'/saturne/';home.setAttribute('data-astro-reload','');}}
+ const update=()=>header.dataset.home=String(location.pathname==='/'&&scrollY<innerHeight*.8);update();window.addEventListener('scroll',update,{passive:true});
  const projectsLink=header.querySelector<HTMLAnchorElement>('nav a[href$="#project-orbit"]');let projectTimer:number|undefined;
  const openProjects=(event:MouseEvent)=>{
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!projectsLink)return;
@@ -39,7 +39,7 @@ function mountHeader(){
   projectTimer=window.setTimeout(()=>{
    if(!projectsLink.isConnected)return;projectsLink.classList.remove('is-navigating');
    const section=document.querySelector('#project-orbit');
-   if(location.pathname==='/portfolio-2d/'&&section){history.replaceState(history.state,'',projectsLink.href);section.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});}
+   if(location.pathname==='/'&&section){history.replaceState(history.state,'',projectsLink.href);section.scrollIntoView({behavior:reduced?'instant':'smooth',block:'start'});}
    else void navigate(projectsLink.href);
   },reduced?0:450);
  };

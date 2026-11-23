@@ -1,7 +1,7 @@
 const tracks=['encounters','close-to-me','alone-again','night-trip'];
 export function initPortfolioAudio(){
  if(window.__portfolioAudio)return;window.__portfolioAudio=true;
- function mark3DBoundaries(){document.querySelectorAll('a[href="/"],a.city-mode-switch,a.original-mode-switch').forEach(a=>a.setAttribute('data-astro-reload',''));}mark3DBoundaries();document.addEventListener('astro:page-load',mark3DBoundaries);
+ function mark3DBoundaries(){document.querySelectorAll('a[href="/experience/"],a.city-mode-switch,a.original-mode-switch').forEach(a=>a.setAttribute('data-astro-reload',''));}mark3DBoundaries();document.addEventListener('astro:page-load',mark3DBoundaries);
  const city=document.querySelector('#city-experience');
  let muted=localStorage.getItem('portfolio-muted')==='true',active=null,unlocked=false,lastSlide=0;
  const sounds=new Map(),targets=new Map();let timer=null,context=null;const analyzers=new Map();

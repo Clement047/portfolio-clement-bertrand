@@ -55,5 +55,5 @@ html { scroll-padding-top: 100px; }
 
 /* Phones: the 3D journey is not available there (memory), so its link is not offered. */
 @media (max-width: 650px) and (pointer: coarse) {
-  a.portfolio-mode-link[href^="/?experience"] { display:none!important; }
+  a.portfolio-mode-link[href^="/experience"] { display:none!important; }
 }

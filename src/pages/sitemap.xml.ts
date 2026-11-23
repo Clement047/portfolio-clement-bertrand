@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { projects } from '../data/projects.js';
 
 // Public pages only: the test scenes are excluded from publication and from indexing.
-const pages = ['/', '/portfolio-2d/', '/saturne/', '/contact/', '/musiques/', '/mentions-legales/', ...projects.map(project => `/projets/${project.slug}/`)];
+const pages = ['/', '/experience/', '/saturne/', '/contact/', '/musiques/', '/mentions-legales/', ...projects.map(project => `/projets/${project.slug}/`)];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://clementbertrandportfolio.store');

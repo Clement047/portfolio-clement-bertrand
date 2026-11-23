@@ -1,7 +1,7 @@
 ---
 const {mode='2d'}=Astro.props;
 const label=mode==='3d'?'Version 3D ↗':'Version 2D ↗';
-const href=mode==='3d'?'/?experience=3d':'/portfolio-2d/';
+const href=mode==='3d'?'/experience/':'/';
 ---
 <a class="portfolio-mode-link city-mode-switch" href={href} aria-label={mode==='3d'?'Passer à la version 3D':'Passer à la version 2D'} data-astro-reload data-mode-label={label}>{Array.from(label).map((letter,index)=><span class="switch-letter" style={`--i:${index}`} aria-hidden="true"><span class="switch-original">{letter===' '?'\u00a0':letter}</span><span class="switch-alternate">{letter===' '?'\u00a0':letter}</span></span>)}</a>
 <script>
