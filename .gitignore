@@ -60,3 +60,6 @@ backups/
 # Journaux de build
 build-*.log
 public/images/projects/v2/prompt-demonstration.mp4
+
+# Copie de src/data/content.json envoyée avec le back-office (deploy-admin.ps1)
+server/content.default.json

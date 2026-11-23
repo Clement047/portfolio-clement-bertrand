@@ -170,3 +170,13 @@ Je considère mes sons et vidéos comme mes créations personnelles. Je dois né
 - Les temps Chrome/Firefox rapportés ne sont pas des scores Lighthouse ; l’inventaire des poids n’est pas une capture réseau.
 - Les comptes rendus de [docs/](docs/) décrivent des états successifs : certains chemins et nombres de pages y sont historiques.
 - Git contient deux commits du **25 octobre 2026**, puis des commits de structuration du **10 novembre**. Voir [JOURNAL.md](JOURNAL.md) pour les preuves et les périodes sans trace.
+
+## Back-office
+
+Le site est statique (Astro), mais ses contenus éditoriaux sont dynamiques : coordonnées, présentation, descriptions et compétences des projets, anecdotes du portrait. Chaque page les charge depuis `/api/content`, servi par un petit service Node sur le VPS (`server/admin-server.mjs`, sans dépendance). On les modifie sur **https://clementbertrandportfolio.store/admin/**, et le changement est visible au chargement suivant, sans reconstruire le site.
+
+- Contenus par défaut : `src/data/content.json` (utilisés tant que rien n’a été enregistré, et si le service ne répond pas).
+- Contenus en ligne : `/var/lib/portfolio/content.json` sur le VPS, avec les 30 versions précédentes. Le bouton « Télécharger une copie » permet de les reporter dans le dépôt.
+- Installer ou mettre à jour le service : `powershell -ExecutionPolicy Bypass -File .\deploy-admin.ps1`
+- Choisir le mot de passe (sur le serveur, jamais dans le dépôt) : `ssh -t root@45.147.96.184 portfolio-admin-password`
+- En local : `node server/admin-server.mjs` (avec `DEFAULT_FILE=src/data/content.json`, `CONTENT_FILE`, `HISTORY_DIR` et `ADMIN_PASSWORD_HASH`), puis `npm run dev` : `/api` et `/admin` y sont redirigés.

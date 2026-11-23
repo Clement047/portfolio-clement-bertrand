@@ -4,4 +4,9 @@ import localCityTrace from './tools/local-city-trace.mjs';
 
 // https://astro.build/config
 // `site` gives absolute canonical and Open Graph URLs.
-export default defineConfig({ site: 'https://clementbertrandportfolio.store', integrations: [localCityTrace()] });
+// In development, /api and /admin go to the back-office server (server/admin-server.mjs), as Nginx does online.
+export default defineConfig({
+  site: 'https://clementbertrandportfolio.store',
+  integrations: [localCityTrace()],
+  vite: { server: { proxy: { '/api': 'http://127.0.0.1:8787', '/admin': 'http://127.0.0.1:8787' } } },
+});

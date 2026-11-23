@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /test-ville/
 Disallow: /test-espace/
+Disallow: /admin/
+Disallow: /api/
 
 Sitemap: https://clementbertrandportfolio.store/sitemap.xml

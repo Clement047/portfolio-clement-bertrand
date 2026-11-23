@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Back-office — Clément Bertrand</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+@font-face{font-family:Mabry;src:url('/fonts/project-pages/mabry-pro-light.ttf');font-display:swap}
+@font-face{font-family:Murmure;src:url('/fonts/les-murmures/le-murmure.otf');font-display:swap}
+:root{--bg:#030613;--panel:#0a1022e6;--line:#2a3a5c;--text:#e8f1ff;--muted:#9fb0cc;--accent:#63c9ff;--violet:#bba3ff;--ok:#7ee2b0;--error:#ff9a9a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#12336b88,transparent 55%),radial-gradient(ellipse at 90% 80%,#39136588,transparent 55%),var(--bg);color:var(--text);font:16px/1.55 Mabry,system-ui,sans-serif}
+a{color:var(--accent)}
+h1,h2{font-family:Murmure,sans-serif;font-weight:400;letter-spacing:.03em;margin:0}
+h1{font-size:44px}h2{font-size:30px;margin-bottom:14px}
+.wrap{max-width:960px;margin:0 auto;padding:40px 24px 140px}
+.login{max-width:380px;margin:18vh auto 0;padding:32px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.login h1{font-size:34px;margin-bottom:6px}.login p{color:var(--muted);margin:0 0 20px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px;letter-spacing:.03em}
+input,textarea{width:100%;padding:11px 13px;background:#050b1c;border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#0d1834;color:var(--text);padding:10px 16px}
+button:hover{border-color:var(--accent)}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:linear-gradient(135deg,#1a63c9,#6b3fd1);border-color:transparent;font-weight:600}
+button.small{padding:5px 10px;font-size:13px}button.danger:hover{border-color:var(--error);color:var(--error)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.head p{color:var(--muted);margin:4px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 22px}
+.tabs button[aria-selected=true]{border-color:var(--violet);color:var(--violet);box-shadow:0 0 14px #8372f955}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px}
+.hint{color:var(--muted);font-size:14px;margin:-6px 0 18px}
+.row{display:grid;gap:14px;margin-bottom:16px}.two{grid-template-columns:1fr 1fr}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;background:#060d20aa}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.card-head strong{font-family:Murmure,sans-serif;font-weight:400;font-size:22px;letter-spacing:.03em}
+.tools{display:flex;gap:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 20px;background:#030613f0;border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.status{min-width:240px;font-size:14px;color:var(--muted)}.status.ok{color:var(--ok)}.status.error{color:var(--error)}
+select{padding:9px;background:#050b1c;color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit;max-width:260px}
+.error{color:var(--error);min-height:1.5em;margin:10px 0 0;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:700px){.two{grid-template-columns:1fr}h1{font-size:34px}}
+</style>
+</head>
+<body>
+<main id="login" class="login" hidden>
+  <h1>Back-office</h1>
+  <p>Portfolio de Clément Bertrand</p>
+  <form id="login-form">
+    <label for="password">Mot de passe</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <p class="error" id="login-error" role="alert"></p>
+    <button class="primary" type="submit">Se connecter</button>
+  </form>
+</main>
+
+<div id="editor" class="wrap" hidden>
+  <div class="head">
+    <div><h1>Back-office</h1><p>Les modifications apparaissent sur le site dès l’enregistrement (au prochain chargement de page).</p></div>
+    <div class="tools"><a href="/" target="_blank" rel="noopener">Voir le site ↗</a></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Contenus">
+    <button role="tab" data-tab="contact" aria-selected="true">Coordonnées</button>
+    <button role="tab" data-tab="presentation" aria-selected="false">Présentation</button>
+    <button role="tab" data-tab="projects" aria-selected="false">Projets</button>
+    <button role="tab" data-tab="facts" aria-selected="false">Anecdotes</button>
+  </nav>
+  <section class="panel" data-panel="contact" role="tabpanel">
+    <h2>Coordonnées</h2>
+    <p class="hint">Affichées dans la section Contact et sur la planète Contact de la 3D. Le formulaire continue d’envoyer les messages à l’adresse activée sur FormSubmit.</p>
+    <div id="contact-list"></div>
+  </section>
+  <section class="panel" data-panel="presentation" role="tabpanel" hidden>
+    <h2>Présentation</h2>
+    <p class="hint">Texte de la section « À propos ». Un retour à la ligne dans un paragraphe crée une nouvelle ligne sur le site.</p>
+    <div id="presentation-list"></div>
+    <button type="button" id="add-paragraph">+ Ajouter un paragraphe</button>
+  </section>
+  <section class="panel" data-panel="projects" role="tabpanel" hidden>
+    <h2>Projets</h2>
+    <p class="hint">Description et compétences affichées sous les cartes de projets (2D et 3D). Compétences séparées par des virgules.</p>
+    <div id="project-list"></div>
+  </section>
+  <section class="panel" data-panel="facts" role="tabpanel" hidden>
+    <h2>Anecdotes</h2>
+    <p class="hint">Une anecdote s’écrit sous le portrait à chaque interaction, sans répétition avant d’avoir tout vu.</p>
+    <div id="fact-list"></div>
+    <button type="button" id="add-fact">+ Ajouter une anecdote</button>
+  </section>
+</div>
+
+<div id="bar" class="bar" hidden>
+  <button class="primary" type="button" id="save">Enregistrer</button>
+  <span class="status" id="status" role="status" aria-live="polite">Aucune modification.</span>
+  <select id="history" aria-label="Versions précédentes"><option value="">Versions précédentes…</option></select>
+  <button type="button" id="restore">Restaurer</button>
+  <button type="button" id="export">Télécharger une copie</button>
+  <button type="button" id="logout">Déconnexion</button>
+</div>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

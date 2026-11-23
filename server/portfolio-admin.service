@@ -1,0 +1,31 @@
+[Unit]
+Description=Back-office du portfolio (contenus modifiables)
+After=network.target
+
+[Service]
+Type=simple
+User=portfolio-admin
+Group=portfolio-admin
+WorkingDirectory=/opt/portfolio-admin
+EnvironmentFile=-/etc/portfolio-admin/env
+Environment=CONTENT_FILE=/var/lib/portfolio/content.json
+Environment=HISTORY_DIR=/var/lib/portfolio/history
+ExecStart=/usr/bin/node /opt/portfolio-admin/admin-server.mjs
+Restart=on-failure
+RestartSec=3
+
+# Sandbox: the service only writes its content folder.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/var/lib/portfolio
+MemoryMax=150M
+
+[Install]
+WantedBy=multi-user.target
