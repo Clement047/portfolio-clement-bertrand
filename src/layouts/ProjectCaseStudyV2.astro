@@ -33,6 +33,12 @@ const description = projects.find(project => project.slug === slug)?.description
         const scale = shell.clientWidth / 1440;
         artboard.style.transform = 'scale(' + scale + ')';
         shell.style.height = Number(artboard.dataset.designHeight) * scale + 'px';
+        // Images as wide as the mockup now stop before the screen edge: fade their sides into the page colour.
+        for (const image of artboard.querySelectorAll('img')) {
+          // Visible width only: an image cropped by its frame is not full width on screen.
+          const r = image.getBoundingClientRect(), f = (image.parentElement || image).getBoundingClientRect();
+          if (Math.min(r.right, f.right) - Math.max(r.left, f.left) >= shell.clientWidth * .97) image.classList.add('v2-bleed');
+        }
       })();
     </script>
   <ProjectFooter title={title} /><PortfolioHeader /><PortfolioAudio /></body>

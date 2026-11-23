@@ -7,7 +7,9 @@
 @font-face{font-family:'Artifika';src:url('/fonts/project-pages/artifika-Artifika-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Baskervville';src:url('/fonts/project-pages/baskervville-Baskervville-Italic[wght].ttf') format('truetype');font-weight:400 700;font-style:italic;font-display:swap}
 *{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--project-background);color:#fff;overflow-x:hidden}p{margin:0}img{display:block;max-width:none}a{color:inherit;text-decoration:none}
-.v2-shell{width:100%;max-width:1440px;margin:0 auto;position:relative;overflow:hidden}
+/* Pages projets un peu plus petites que la maquette (1440 px) : meilleure vue d’ensemble. */
+.v2-shell{width:100%;max-width:1120px;margin:0 auto;position:relative;overflow:hidden}
+@media(min-width:901px){.v2-artboard img.v2-bleed{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}}
 .v2-artboard{position:absolute;left:0;top:0;transform-origin:top left;overflow:hidden}
 .v2-artboard>div{overflow:hidden}
 .sr-only,.config-status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
