@@ -1,7 +1,8 @@
+# Public content remains accessible to search engines, including search AI crawlers.
 User-agent: *
 Allow: /
-Disallow: /test-ville/
-Disallow: /test-espace/
+Disallow: /test-ville
+Disallow: /test-espace
 Disallow: /admin/
 Disallow: /api/
 

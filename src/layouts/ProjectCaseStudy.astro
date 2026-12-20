@@ -10,7 +10,7 @@ const slug = Astro.url.pathname.split('/').filter(Boolean).pop();
 const description = projects.find(project => project.slug === slug)?.description ?? title+' — Projet de Clément Bertrand';
 import '../styles/responsive.css';
 ---
-<!doctype html><html lang="fr"><head><ClientRouter /><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} — Clément Bertrand</title><SeoHead title={title+' — Clément Bertrand'} description={description} /><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=sparky-head-2" /><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=sparky-head-2" /><link rel="preload" href="/fonts/les-murmures/le-murmure.otf" as="font" type="font/otf" crossorigin/><link rel="preload" href="/fonts/project-pages/lexend-regular.ttf" as="font" type="font/ttf" crossorigin/>
+<!doctype html><html lang="fr"><head><ClientRouter /><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><SeoHead title={title+' — Clément Bertrand'} description={description} /><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=sparky-head-2" /><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=sparky-head-2" /><link rel="preload" href="/fonts/les-murmures/le-murmure.otf" as="font" type="font/otf" crossorigin/><link rel="preload" href="/fonts/project-pages/lexend-regular.ttf" as="font" type="font/ttf" crossorigin/>
 </head><body style={`--project-background:${background}`}><main class="project-shell"><h1 class="sr-only">{title}</h1><slot/></main><PortfolioHeader /><PortfolioAudio /></body></html>
 <script>
 const shell=document.querySelector<HTMLElement>('.project-shell');
