@@ -10,6 +10,14 @@ let current = defaults, request = null;
 const isContent = data => !!data && Array.isArray(data.contact) && Array.isArray(data.presentation)
   && Array.isArray(data.projects) && Array.isArray(data.facts);
 
+export function mergeProjects(saved) {
+  return defaults.projects.map(base => {
+    const item = saved.find(project => project.slug === base.slug || (base.slug === 'mlj-studio' && project.slug === 'nokturne-studio'));
+    if (!item) return base;
+    return { ...base, ...item, slug: base.slug, number: base.number, color: base.color, title: item.slug === 'nokturne-studio' ? base.title : item.title };
+  });
+}
+
 export function getContent() { return current; }
 
 // One request per page view; falls back to the built-in copy if the server is unreachable.
@@ -18,8 +26,8 @@ export function loadContent() {
     .then(response => response.ok ? response.json() : null)
     .then(data => {
       if (isContent(data)) {
-        current = data;
-        document.dispatchEvent(new CustomEvent('portfolio:content', { detail: data }));
+        current = { ...data, projects: mergeProjects(data.projects) };
+        document.dispatchEvent(new CustomEvent('portfolio:content', { detail: current }));
       }
       return current;
     })

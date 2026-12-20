@@ -164,8 +164,8 @@
       }
     },
     {
-      "slug": "nokturne-studio",
-      "title": "NOKTURNE STUDIO",
+      "slug": "mlj-studio",
+      "title": "MLJ STUDIO",
       "number": "06",
       "color": "#563B91",
       "description": {
@@ -208,6 +208,30 @@
           "Character Design",
           "3D animation",
           "Blender"
+        ]
+      }
+    },
+    {
+      "slug": "we-heard-you",
+      "title": "WE HEARD YOU",
+      "number": "08",
+      "color": "#AB477C",
+      "description": {
+        "fr": "Trois jeunes vidéastes tentent de contacter une civilisation extraterrestre par la musique. Un court métrage et une expérience transmédia, entre comédie noire, science-fiction et horreur.",
+        "en": "Three young filmmakers try to contact an extraterrestrial civilisation through music. A short film and a transmedia experience blending dark comedy, science fiction and horror."
+      },
+      "skills": {
+        "fr": [
+          "Court métrage",
+          "Found footage",
+          "Expérience transmédia",
+          "Création sonore"
+        ],
+        "en": [
+          "Short film",
+          "Found footage",
+          "Transmedia experience",
+          "Sound creation"
         ]
       }
     }

@@ -45,8 +45,8 @@
     skills: ['Modélisation 3D', 'Lighting', 'Composition visuelle', 'Direction artistique']
   },
   {
-    slug: 'nokturne-studio',
-    title: 'NOKTURNE STUDIO',
+    slug: 'mlj-studio',
+    title: 'MLJ STUDIO',
     number: '06',
     color: '#563B91',
     rgb: '86,59,145',
@@ -61,5 +61,19 @@
     rgb: '60,157,131',
     description: 'Une créature horrifique imaginée et modélisée en 3D, prenant vie dans une mise en scène immersive.',
     skills: ['Modélisation 3D', 'Character Design', 'Animation 3D', 'Blender']
-  }
+  },
+  {
+  "slug": "we-heard-you",
+  "title": "WE HEARD YOU",
+  "number": "08",
+  "color": "#AB477C",
+  "rgb": "171,71,124",
+  "description": "Trois jeunes vidéastes tentent de contacter une civilisation extraterrestre par la musique. Un court métrage et une expérience transmédia, entre comédie noire, science-fiction et horreur.",
+  "skills": [
+    "Court métrage",
+    "Found footage",
+    "Expérience transmédia",
+    "Création sonore"
+  ]
+}
 ];

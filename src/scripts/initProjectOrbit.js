@@ -62,7 +62,7 @@ export function initProjectOrbit(root, embedded=null) {
         poster:null
       },
       {
-        title:'NOKTURNE STUDIO',
+        title:'MLJ STUDIO',
         aspect:1918/882,
         tint:0x563b91,
         src:null,
@@ -75,6 +75,7 @@ export function initProjectOrbit(root, embedded=null) {
         src:null,
         poster:null
       },
+      {title:'WE HEARD YOU',aspect:16/9,tint:0xab477c,src:'assets/we-heard-you/preview.mp4',poster:'assets/we-heard-you/poster.jpg'},
     ];
 
     // Description and skills of each card: editable content, in the active language.
@@ -195,8 +196,9 @@ export function initProjectOrbit(root, embedded=null) {
       'ebene',
       'derriere-le-prompt',
       'reflections',
-      'nokturne-studio',
-      'void'
+      'mlj-studio',
+      'void',
+      'we-heard-you'
     ];
 
     const raycaster = new THREE.Raycaster();

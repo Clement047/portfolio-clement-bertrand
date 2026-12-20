@@ -3,7 +3,7 @@ interface Props { id?: string; assetBase?: string; }
 const { id = 'project-orbit', assetBase = '/project-orbit/' } = Astro.props;
 import { projects } from '../data/projects.js';
 // Same order as the cards: keyboard and screen-reader access to every project without the WebGL orbit.
-const orbitOrder = ['sull','sparky','ebene','derriere-le-prompt','reflections','nokturne-studio','void'];
+const orbitOrder = ['sull','sparky','ebene','derriere-le-prompt','reflections','mlj-studio','void','we-heard-you'];
 const projectLinks = orbitOrder.map(slug => projects.find(project => project.slug === slug)).filter(Boolean);
 ---
 <section id={id} class="project-orbit" data-project-orbit data-asset-base={assetBase} aria-label="Projets">

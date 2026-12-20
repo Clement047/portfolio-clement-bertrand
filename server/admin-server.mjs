@@ -80,7 +80,14 @@ function validate(input, reference) {
 const readJson = async file => JSON.parse(await fs.readFile(file, 'utf8'));
 const defaults = await readJson(DEFAULT_FILE);
 async function currentContent() {
-  try { return await readJson(CONTENT_FILE); } catch { return defaults; }
+  try {
+    const saved = await readJson(CONTENT_FILE);
+    saved.projects = defaults.projects.map(base => {
+      const item = (saved.projects || []).find(p => p.slug === base.slug || (base.slug === 'mlj-studio' && p.slug === 'nokturne-studio'));
+      return item ? { ...base, ...item, slug: base.slug, number: base.number, color: base.color, title: item.slug === 'nokturne-studio' ? base.title : item.title } : base;
+    });
+    return saved;
+  } catch { return defaults; }
 }
 async function saveContent(content) {
   await fs.mkdir(HISTORY_DIR, { recursive: true });
