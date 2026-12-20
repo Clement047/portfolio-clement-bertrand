@@ -5,7 +5,8 @@
 .DESCRIPTION
     1. Prépare les fichiers de server/ et la copie par défaut des contenus (src/data/content.json).
     2. Les envoie sur le VPS et lance server/install.sh :
-       Node.js, compte système dédié, service systemd « portfolio-admin », routes Nginx /api/ et /admin/.
+       Node.js, compte système dédié, service systemd « portfolio-admin », routes Nginx /api/ et /admin/,
+       redirections permanentes (www, anciennes adresses) et page 404.
     3. Vérifie que /api/content répond.
 
     Les contenus déjà modifiés en ligne (/var/lib/portfolio) ne sont jamais écrasés.
@@ -26,7 +27,7 @@ $Envoi   = Join-Path $env:TEMP ('portfolio-admin-' + [guid]::NewGuid().ToString(
 
 Write-Host '== Préparation'
 New-Item -ItemType Directory -Path $Envoi | Out-Null
-$Fichiers = 'admin-server.mjs', 'admin.html', 'admin.js', 'portfolio-admin.service', 'nginx-admin.conf', 'set-password.sh', 'install.sh'
+$Fichiers = 'admin-server.mjs', 'admin.html', 'admin.js', 'portfolio-admin.service', 'nginx-admin.conf', 'nginx-seo.conf', 'set-password.sh', 'install.sh'
 foreach ($f in $Fichiers) {
     # Fins de ligne Unix : les scripts sont exécutés par bash sur le VPS.
     $texte = [IO.File]::ReadAllText((Join-Path $Racine "server\$f")) -replace "`r`n", "`n"

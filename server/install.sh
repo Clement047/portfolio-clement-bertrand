@@ -24,14 +24,18 @@ systemctl daemon-reload
 systemctl enable portfolio-admin >/dev/null 2>&1
 systemctl restart portfolio-admin
 
-# Nginx : routes /api/ et /admin/ vers le service (ajoutées une seule fois)
+# Nginx : routes /api/ et /admin/ vers le service, puis redirections et page 404 (ajoutées une seule fois)
 install -m 644 "$SRC/nginx-admin.conf" /etc/nginx/snippets/portfolio-admin.conf
+install -m 644 "$SRC/nginx-seo.conf" /etc/nginx/snippets/portfolio-seo.conf
 CONF=/etc/nginx/sites-enabled/portfolio.conf
-if ! grep -q "snippets/portfolio-admin.conf" "$CONF"; then
-  cp "$CONF" "/root/portfolio.conf.avant-back-office.$(date +%Y%m%d%H%M%S)"
-  sed -i '0,/charset utf-8;/s//charset utf-8;\n\n    include snippets\/portfolio-admin.conf;/' "$CONF"
-fi
-nginx -t -q && systemctl reload nginx
+BACKUP="/root/portfolio.conf.avant-installation.$(date +%Y%m%d%H%M%S)"
+cp "$CONF" "$BACKUP"
+for snippet in portfolio-admin portfolio-seo; do
+  grep -q "snippets/$snippet.conf" "$CONF" || sed -i "0,/charset utf-8;/s//charset utf-8;\n    include snippets\/$snippet.conf;/" "$CONF"
+done
+# Configuration refusée par nginx -t : on remet la précédente, le site en ligne n'est pas touché.
+if ! nginx -t -q; then cp "$BACKUP" "$CONF"; echo "Configuration Nginx refusée : version précédente remise." >&2; exit 1; fi
+systemctl reload nginx
 
 sleep 1
 systemctl is-active --quiet portfolio-admin && echo "Service portfolio-admin : actif" || { journalctl -u portfolio-admin -n 20 --no-pager; exit 1; }
