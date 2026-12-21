@@ -438,7 +438,7 @@ renderer.toneMappingExposure = 0.85;
         entry.hidden=false;
         const clock = new THREE.Clock();
         entryReady=true;
-        let nextScenesReady=false, synthRequested=false;let spacePreparation:Promise<void>|null=null;
+        let nextScenesReady=false, synthRequested=false, spacePreparing=false;let spacePreparation:Promise<void>|null=null;
         const quality=createFrameBudget(renderer.getPixelRatio(),ratio=>{renderer.setPixelRatio(ratio);rendering.resize(innerWidth,innerHeight);projects.resize();hyperspace.resize();});
         function animate() {
           if (loadingState.failed) return;
@@ -446,7 +446,9 @@ renderer.toneMappingExposure = 0.85;
           const rawDelta=clock.getDelta();
           if(document.hidden)return;
           const delta = Math.min(rawDelta, 0.05);
-          quality.sample(rawDelta,entered&&!returning&&(phase==='city'||phase==='projects'));
+          // Background preparation of the space scene makes a few heavy frames: they say nothing
+          // about the computer, so they must not lower the quality for the rest of the visit.
+          quality.sample(rawDelta,entered&&!returning&&!spacePreparing&&(phase==='city'||phase==='projects'));
           if(returning){
             returning.time+=delta;
             const reverse=sampleReturnBridge(returning.time);
@@ -505,7 +507,7 @@ renderer.toneMappingExposure = 0.85;
               `${Math.round((arrival.locked ? distances[Math.min(sampleCount, Math.round(view.cameraTime / duration * sampleCount))] / totalDistance : currentProgress) * 100)} %`;
           }
           try {
-            if(view.phase==='interaction'&&!nextScenesReady){nextScenesReady=true;projects.prepare().catch(error=>console.error('Préparation spatiale :',error));hyperspace.prepare();}
+            if(view.phase==='interaction'&&!nextScenesReady){nextScenesReady=true;spacePreparing=true;projects.prepare().catch(error=>console.error('Préparation spatiale :',error)).finally(()=>{spacePreparing=false;});hyperspace.prepare();}
             const warpActive = view.phase === 'ascent' || view.phase === 'hyperspace' || view.phase === 'project-transition';
             if (warpActive && phase !== 'ascent' && phase !== 'hyperspace' && phase !== 'project-transition') { hyperspace.start(); if (hud) hud.style.opacity = '0'; }
             if(view.phase==='project-transition'&&phase!=='project-transition')projects.beginArrival();

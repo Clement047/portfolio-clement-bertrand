@@ -9,9 +9,10 @@ try { localStorage.removeItem(KEY); } catch {}
 // floor: lowest render resolution allowed; maxRatio: highest pixel ratio.
 export const LEVELS = [
   { maxRatio: 1.25, floor: .72, smaa: true,  bloom: true,  shadowRefresh: .2, shadowSize: 2048 },
-  { maxRatio: 1.1,  floor: .66, smaa: false, bloom: true,  shadowRefresh: .5, shadowSize: 2048 },
-  { maxRatio: 1,    floor: .6,  smaa: false, bloom: true,  shadowRefresh: Infinity, shadowSize: 1024 },
-  { maxRatio: .9,   floor: .56, smaa: false, bloom: true,  shadowRefresh: Infinity, shadowSize: 1024 },
+  { maxRatio: 1.1,  floor: .66, smaa: true,  bloom: true,  shadowRefresh: .5, shadowSize: 2048 },
+  { maxRatio: 1,    floor: .6,  smaa: true,  bloom: true,  shadowRefresh: Infinity, shadowSize: 1024 },
+  // Anti-aliasing (SMAA) costs little and is what keeps edges from looking pixelated: always on.
+  { maxRatio: .9,   floor: .56, smaa: true,  bloom: true,  shadowRefresh: Infinity, shadowSize: 1024 },
 ];
 export const MAX_LEVEL = LEVELS.length - 1;
 
@@ -29,8 +30,8 @@ function detectLevel() {
     gl?.getExtension('WEBGL_lose_context')?.loseContext();
   } catch {}
   const cores = navigator.hardwareConcurrency || 8, memory = navigator.deviceMemory || 8;
-  if (cores <= 2 || memory <= 2) start = Math.max(start, 2);
-  else if (cores <= 4 || memory <= 4) start = Math.max(start, 1);
+  // Only very small machines start lower; the others adapt from the measured frame time.
+  if (cores <= 2 || memory <= 2) start = Math.max(start, 1);
   return start;
 }
 
