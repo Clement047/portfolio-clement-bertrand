@@ -393,7 +393,7 @@ return { card, i };
       }
       if(!embedded&&!document.hidden&&rect.bottom>0&&rect.top<innerHeight){if(renderer)renderer.render(scene,camera);else order.forEach(({i},j)=>fallbacks[i].render(scene,camera,{clear:j===0}));}
     }
-    if(embedded){embeddedUpdate=dt=>animate(last+dt*1000);embedded.onReady?.({cards,players,showProjectInfo});}
+    if(embedded){embeddedUpdate=dt=>animate(last+dt*1000);embedded.onReady?.({cards,players,showProjectInfo,expected:projects.length});}
     else resumeOrbit();
   }
   const ready=setup().catch(error=>{console.error(error);if(!disposed){const status=root.querySelector('[data-orbit-status]');status.hidden=false;status.textContent='Impossible d’initialiser les cartes : '+error.message;}if(embedded)throw error;});

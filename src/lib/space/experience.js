@@ -63,7 +63,7 @@ export function createSpaceExperience(renderer,onReturn,{environment=null}={}){
  const contactRay=new THREE.Raycaster();
  function openContact(event){if(!shown||contactIndex(scroll.journey)<0||!contactJourney)return;const rect=renderer.domElement.getBoundingClientRect();contactRay.setFromCamera(new THREE.Vector2((event.clientX-rect.left)/rect.width*2-1,1-(event.clientY-rect.top)/rect.height*2),camera);const hit=contactRay.intersectObjects(contactJourney.pickable,false)[0];if(hit){const href=hit.object.userData.contact_href;if(contactDetails.some(c=>c.href===href)){if(href.startsWith('mailto:'))location.href=href;else window.open(href,'_blank','noopener,noreferrer');}}}
  renderer.domElement.addEventListener('click',openContact);
- const stats={source:'/models/space/ESPACE_PROJETS.glb?v=arrival-5',loaded:false,orbitReuses:'initProjectOrbit + GlassVideoCard + OrbitPath',asteroids:0,originalProjectCards:7};
+ const stats={source:'/models/space/ESPACE_PROJETS.glb?v=arrival-5',loaded:false,orbitReuses:'initProjectOrbit + GlassVideoCard + OrbitPath',asteroids:0,originalProjectCards:0};
  function fitCamera(){
   const base=camera.userData.spaceBaseFov??camera.fov;camera.userData.spaceBaseFov=base;
   camera.far=Math.max(camera.far,6000);camera.aspect=innerWidth/innerHeight;camera.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(base)/2)*1.08*Math.max(1,1.6/camera.aspect)));camera.updateProjectionMatrix();
@@ -105,7 +105,7 @@ export function createSpaceExperience(renderer,onReturn,{environment=null}={}){
  function prepareOrbit(){
   if(orbital)return orbital.ready;
   const group=asset.scene.getObjectByName('SPACE_ProjectOrbit_Anchor');if(!group)throw Error('Orbit anchor missing');
-  orbital=initProjectOrbit(ui,{THREE,scene,renderer,camera,canvas:renderer.domElement,group,occluders:[asset.scene.getObjectByName('SPACE_Saturn_Globe')],rotationDirection:1,readabilityUp:()=>new THREE.Vector3(0,1,0).applyQuaternion(group.getWorldQuaternion(new THREE.Quaternion())),orbitSettings:{radiusX:group.userData.orbit_radius_x??23,radiusZ:group.userData.orbit_radius_z??23,centerY:0,centerZ:0,verticalAmplitude:0,faceCameraBlend:.95},cardScale:1.15,onOrbitAngle:angle=>{if(globe){globe.rotation.y=angle+.48;rings.rotation.y=angle+.48;}},getJourney:()=>scroll.journey,getProgress:()=>scroll.orbitProgress,getInfoVisibility:()=>projectInfoVisible(scroll.journey),getVisibility:()=>THREE.MathUtils.smoothstep(scroll.progress,.36,.6)*(1-THREE.MathUtils.smoothstep(scroll.journey,1.55,1.8)),onReady:({cards})=>stats.readyCards=cards.length});
+  orbital=initProjectOrbit(ui,{THREE,scene,renderer,camera,canvas:renderer.domElement,group,occluders:[asset.scene.getObjectByName('SPACE_Saturn_Globe')],rotationDirection:1,readabilityUp:()=>new THREE.Vector3(0,1,0).applyQuaternion(group.getWorldQuaternion(new THREE.Quaternion())),orbitSettings:{radiusX:group.userData.orbit_radius_x??23,radiusZ:group.userData.orbit_radius_z??23,centerY:0,centerZ:0,verticalAmplitude:0,faceCameraBlend:.95},cardScale:1.15,onOrbitAngle:angle=>{if(globe){globe.rotation.y=angle+.48;rings.rotation.y=angle+.48;}},getJourney:()=>scroll.journey,getProgress:()=>scroll.orbitProgress,getInfoVisibility:()=>projectInfoVisible(scroll.journey),getVisibility:()=>THREE.MathUtils.smoothstep(scroll.progress,.36,.6)*(1-THREE.MathUtils.smoothstep(scroll.journey,1.55,1.8)),onReady:({cards,expected})=>{stats.readyCards=cards.length;stats.originalProjectCards=expected;}});
   return orbital.ready.then(()=>orbital.setVisible(shown));
  }
  function update(_externalTime){
@@ -137,7 +137,8 @@ export function createSpaceExperience(renderer,onReturn,{environment=null}={}){
  }
  return {ready,stats,get progress(){return scroll.progress;},
   async prepare(){
-    startSpaceAssets();await Promise.all([ready,contactReady]);await prepareOrbit();if(stats.readyCards!==stats.originalProjectCards)throw Error('All active project cards must be ready');stats.prepared=true;
+    startSpaceAssets();await Promise.all([ready,contactReady]);await prepareOrbit();// Every project of the orbit must have its card (the count follows the project list, 8 today).
+    if(!stats.originalProjectCards||stats.readyCards!==stats.originalProjectCards)throw Error('All active project cards must be ready');stats.prepared=true;
     // Finite warmup during the existing locked Sparky interaction, never after city entry.
     const previousTarget=renderer.getRenderTarget(),warm=new THREE.WebGLRenderTarget(16,16);
     try{renderer.compile(scene,camera);draw(warm,0);}finally{renderer.setRenderTarget(previousTarget);warm.dispose();lastTime=null;}
